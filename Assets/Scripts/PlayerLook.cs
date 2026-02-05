@@ -48,6 +48,11 @@ public class PlayerLook : MonoBehaviour
     // Apply shake effect each frame
     private void HandleShake()
     {
+        if (Time.timeScale == 0f)
+        {
+            cam.localPosition = initialCamPos;
+            return;
+        }
         if (shakeDuration > 0)
         {
             // Offset camera randomly within sphere

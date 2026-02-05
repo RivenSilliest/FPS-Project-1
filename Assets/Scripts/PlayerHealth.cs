@@ -16,6 +16,9 @@ public class PlayerHealth : MonoBehaviour
     {
         health -= amount;     // Reduce health
         CheckDeath();         // Check if player is dead
+
+        PlayerLook.instance.AddShake(0.1f, 0.25f);
+        UIManager.instance.InstantiateHitUI();
     }
 
     private void CheckDeath()
