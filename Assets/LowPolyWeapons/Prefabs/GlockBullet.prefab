@@ -193,7 +193,7 @@ GameObject:
   - component: {fileID: -2199952184909619187}
   m_Layer: 0
   m_Name: GlockBullet
-  m_TagString: Untagged
+  m_TagString: Damage
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -244,7 +244,7 @@ Rigidbody:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3575611928538805115}
   serializedVersion: 5
-  m_Mass: 1
+  m_Mass: 0.00001
   m_LinearDamping: 0
   m_AngularDamping: 0.05
   m_CenterOfMass: {x: 0, y: 0, z: 0}
