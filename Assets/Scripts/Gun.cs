@@ -8,6 +8,7 @@ public class Gun : MonoBehaviour
     public int maxSize = 20;
 
     public GameObject bullet;
+    public GameObject droppedWeapon;
     public Transform bulletSpawnPoint;
 
     private int currentAmmo;
@@ -104,5 +105,11 @@ public class Gun : MonoBehaviour
     {
         if (isReloading || currentAmmo == maxSize) return;
         StartCoroutine(Reload());
+    }
+
+    public void Drop()
+    {
+        Instantiate(droppedWeapon, transform.position, transform.rotation);
+        Destroy(gameObject);
     }
 }

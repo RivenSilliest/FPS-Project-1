@@ -5,6 +5,7 @@ public class PlayerShooting : MonoBehaviour
 {
     public Gun gun;
     private bool isHoldingShoot;
+    public Transform gunHolder;
 
     void OnShoot()
     {
@@ -26,5 +27,14 @@ public class PlayerShooting : MonoBehaviour
     {
         if (isHoldingShoot && gun != null)
             gun.Shoot();
+    }
+
+    public void OnDrop()
+    {
+        if (gun != null)
+        {
+            gun.Drop();
+            gun = null;
+        }
     }
 }
