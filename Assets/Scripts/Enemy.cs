@@ -26,7 +26,14 @@ public class Enemy : MonoBehaviour
     private bool canSeePlayer;                   // Flag to indicate if player is visible
     private Vector3 lastKnownPlayerPosition;     // Last position where player was seen
 
-    // Enemy states
+    public GameObject bulletPrefab;
+    public Transform bulletSpawnPoint;
+    public float bloom;
+    public float fireRate;
+    public GameObject weaponFlash;
+
+    public float lastShotTime = 0f;
+
     public enum State { Idle, Patrolling, Chasing, Attacking }
     public State state = State.Idle;             // Default state is Idle
 
@@ -155,7 +162,7 @@ public class Enemy : MonoBehaviour
     {
         idleTimeCounter = idleTime;
         agent.ResetPath();                  // Stand still while "attacking"
-        // Shooting logic will be added in next episode
+        Shoot();                            // Shooting logic will be added in next episode
 
         if (Vector3.Distance(transform.position, playerTransform.position) > attackDistance || !canSeePlayer)
         {
@@ -227,5 +234,30 @@ public class Enemy : MonoBehaviour
         }
 
         SetLastKnownPlayerPosition();
+    }
+
+    private void Shoot()
+    {
+        if (Time.time > lastShotTime + fireRate)
+        {
+            Vector3 directionToPlayer = playerTransform.position - transform.position;
+            directionToPlayer.Normalize();
+                                          
+            Quaternion bulletRotation = Quaternion.LookRotation(directionToPlayer);
+            
+            float maxInaccuracy = 10f;
+            float currentInaccuracy = bloom * maxInaccuracy;
+                                                            
+            float randomYaw = Random.Range(-currentInaccuracy, currentInaccuracy);
+            float randomPitch = Random.Range(-currentInaccuracy, currentInaccuracy);
+            
+            bulletRotation *= Quaternion.Euler(randomPitch, randomYaw + 90f, 0f);
+            
+            Instantiate(bulletPrefab, bulletSpawnPoint.position, bulletRotation);
+            
+            Instantiate(weaponFlash, bulletSpawnPoint.position, bulletSpawnPoint.rotation);
+            
+            lastShotTime = Time.time;
+        }
     }
 }
